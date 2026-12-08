@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Khue Huynh – Social Media & Content Portfolio</title>
+<meta name="description" content="Portfolio of Thi Huong Khue Huynh, Media & Communication student at HAW Hamburg, focused on social media and content creation.">
+<!-- Asks AI tools not to use this site's images and texts -->
+<meta name="robots" content="noai, noimageai">
+<style>
+/* ==========================================================
+   COLOURS – change the look of the whole site here
+   ========================================================== */
+:root{
+  --sage:#96aba5;        /* main sage green */
+  --sage-mid:#b5c5bf;
+  --sage-light:#d2dcdb;
+  --mint:#dfece8;
+  --mist:#f3f7f5;
+  --white:#ffffff;
+  --teal:#5f877c;        /* accent: buttons, links */
+  --ink:#2f4842;         /* main text */
+  --ink-soft:#5b716b;    /* secondary text */
+  --lavender:#cfc9ea;
+  --sand:#efe6cb;
+  --sky:#c3d5ea;
+  --radius:24px;
+  --shadow:0 10px 30px rgba(70,100,92,.14);
+  --font:ui-rounded,"SF Pro Rounded","Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--ink);background:var(--mist);line-height:1.6;font-size:17px;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+a{color:var(--teal)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+h1,h2,h3{line-height:1.2;letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4vw,2.3rem);margin-bottom:.4em}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:.8em}
+.lead{color:var(--ink-soft);max-width:640px}
+section{padding:72px 0}
+
+/* Placeholder text you still need to fill in */
+.ph{background:#fff3b0;color:#6b5a00;border-radius:6px;padding:0 4px;font-weight:600}
+
+/* ---------- Navigation ---------- */
+nav{position:sticky;top:0;z-index:50;background:rgba(243,247,245,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--sage-light)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;text-decoration:none;color:var(--ink);font-size:1.1rem}
+.logo span{color:var(--teal)}
+nav ul{list-style:none;display:flex;gap:22px}
+nav ul a{text-decoration:none;color:var(--ink-soft);font-weight:600;font-size:.95rem}
+nav ul a:hover{color:var(--teal)}
+@media(max-width:640px){nav ul{gap:14px}nav ul li.hide-sm{display:none}nav ul a{font-size:.88rem}}
+
+/* ---------- Buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:999px;font-weight:700;text-decoration:none;font-size:.97rem;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn-main{background:var(--teal);color:#fff;box-shadow:0 8px 20px rgba(95,135,124,.35)}
+.btn-soft{background:var(--white);color:var(--ink);box-shadow:var(--shadow)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:linear-gradient(180deg,var(--mint) 0%,var(--mist) 100%);padding:56px 0 110px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.25fr .9fr;gap:48px;align-items:center}
+.hero h1{font-size:clamp(2.3rem,6vw,3.6rem);margin-bottom:.35em}
+.hero h1 span{color:var(--teal)}
+.hero p.sub{font-size:1.15rem;color:var(--ink-soft);max-width:520px}
+.badge{display:inline-flex;align-items:center;gap:10px;background:var(--white);border-radius:999px;padding:9px 16px;font-size:.9rem;font-weight:600;box-shadow:var(--shadow);margin-bottom:22px}
+.dot{width:9px;height:9px;border-radius:50%;background:#6fbf8f;box-shadow:0 0 0 4px rgba(111,191,143,.25)}
+.portrait{position:relative;justify-self:center;width:min(340px,80vw)}
+.portrait .bubble{aspect-ratio:1;border-radius:50%;overflow:hidden;border:10px solid var(--white);box-shadow:0 0 0 14px rgba(255,255,255,.45),var(--shadow);background:var(--sage-light)}
+.portrait .bubble img{width:100%;height:100%;object-fit:cover}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:90px}
+@media(max-width:800px){
+  .hero{padding:32px 0 90px}
+  .hero-grid{grid-template-columns:1fr;gap:28px}
+  .portrait{order:-1;width:min(220px,60vw)}
+  .hero-text{text-align:center}
+  .hero p.sub{margin:0 auto}
+  .btns{justify-content:center}
+}
+
+/* ---------- About ---------- */
+.about-grid{display:grid;grid-template-columns:1.3fr 1fr;gap:32px;align-items:start}
+.about-grid p{margin-bottom:1em}
+.facts{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);list-style:none}
+.facts li{display:flex;gap:14px;padding:12px 0;border-bottom:1px dashed var(--sage-light)}
+.facts li:last-child{border-bottom:none}
+.facts .ic{flex:0 0 38px;height:38px;border-radius:50%;background:var(--mint);display:grid;place-items:center;font-size:1.05rem}
+.facts b{display:block;font-size:.78rem;text-transform:uppercase;letter-spacing:.08em;color:var(--ink-soft)}
+@media(max-width:800px){.about-grid{grid-template-columns:1fr}}
+
+/* ---------- Project cards / case studies ---------- */
+.work{background:var(--sage);position:relative;padding-top:120px}
+.work h2,.work .eyebrow{color:var(--white)}
+.work .lead{color:#eef4f2}
+.case{background:var(--white);border-radius:30px;padding:clamp(22px,4vw,44px);box-shadow:0 0 0 8px rgba(255,255,255,.35),var(--shadow);margin-top:40px}
+.case-head{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:26px}
+.case-num{font-size:.85rem;font-weight:800;color:var(--teal);letter-spacing:.1em}
+.case h3{font-size:clamp(1.4rem,3.4vw,1.9rem);margin:.2em 0}
+.meta{color:var(--ink-soft);font-size:.93rem}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--mint);color:var(--ink);font-size:.82rem;font-weight:600;padding:5px 12px;border-radius:999px}
+.tag.l{background:var(--lavender)}.tag.s{background:var(--sand)}.tag.b{background:var(--sky)}
+.steps{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-bottom:26px}
+.step{background:var(--mist);border-radius:18px;padding:18px 20px}
+.step h4{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--teal);margin-bottom:6px}
+.step ul{padding-left:18px}
+.step li{margin-bottom:4px}
+.step.wide{grid-column:1/-1}
+@media(max-width:700px){.steps{grid-template-columns:1fr}}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}
+.stat{background:var(--white);border-radius:16px;padding:16px;text-align:center;border:2px solid var(--mint)}
+.stat .n{font-size:1.7rem;font-weight:800;color:var(--teal);line-height:1.1}
+.stat .t{font-size:.84rem;color:var(--ink-soft)}
+.subhead{font-size:.8rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);font-weight:700;margin:26px 0 12px}
+
+/* ---------- Images & videos (show a placeholder until the file exists) ---------- */
+.media{position:relative;border-radius:18px;overflow:hidden;background:var(--mint)}
+.media img,.media video{width:100%;height:100%;object-fit:cover}
+.media.missing img,.media.missing video{display:none}
+.media.missing{display:grid;place-items:center;border:2px dashed var(--sage);min-height:120px}
+.media.missing::after{content:"🖼  images/" attr(data-file);font-size:.8rem;font-weight:600;color:var(--ink-soft);padding:12px;text-align:center;word-break:break-all}
+figcaption{font-size:.82rem;color:var(--ink-soft);margin-top:6px;text-align:center}
+
+.phones{display:flex;gap:18px;flex-wrap:wrap;justify-content:center}
+.phone{width:min(230px,44vw)}
+.phone .media{aspect-ratio:9/16;border-radius:28px;border:7px solid var(--ink);box-shadow:var(--shadow)}
+.scroller{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}
+.scroller figure{flex:0 0 min(260px,70vw);scroll-snap-align:start}
+.scroller .media{aspect-ratio:4/5}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pair .media{aspect-ratio:4/5}
+.label{position:absolute;top:10px;left:10px;z-index:2;background:var(--white);font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.grid3 .media{aspect-ratio:4/3}
+.wide-shot .media{aspect-ratio:16/10}
+@media(max-width:600px){.grid3{grid-template-columns:1fr 1fr}}
+.case-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.case-links .btn{padding:10px 18px;font-size:.9rem}
+
+/* ---------- Skills ---------- */
+.skill-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px;margin-top:30px}
+.skill{background:var(--white);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow)}
+.skill h3{font-size:1.05rem;margin-bottom:12px;display:flex;align-items:center;gap:10px}
+.skill h3 .ic{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--mint);font-size:1rem}
+
+/* ---------- Certificates ---------- */
+.learn{background:var(--mint)}
+.cert-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:30px}
+.cert{background:var(--white);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.cert small{color:var(--ink-soft);font-weight:600}
+.cert h3{font-size:1.15rem;margin:.35em 0 .5em}
+.cert p{color:var(--ink-soft);font-size:.95rem;flex:1}
+.cert a{margin-top:14px;font-weight:700;font-size:.92rem}
+
+/* ---------- Contact ---------- */
+.contact{text-align:center}
+.contact .card{background:var(--white);border-radius:32px;padding:clamp(28px,6vw,56px);box-shadow:0 0 0 10px rgba(255,255,255,.6),var(--shadow);max-width:720px;margin:0 auto}
+.contact .btns{justify-content:center}
+footer{text-align:center;padding:30px 20px 40px;color:var(--ink-soft);font-size:.85rem}
+
+/* small leaf decoration */
+.leaf{position:absolute;opacity:.55;pointer-events:none}
+</style>
+</head>
+<body>
+
+<!-- ==========================================================
+     HOW TO EDIT
+     • Text: change the words between the tags. Every section starts with a ✏️ comment.
+     • Yellow-highlighted [brackets] = still to fill in. When you replace one,
+       also delete <mark class="ph"> and </mark> around it.
+     • Images/videos: put your files into the "images" folder using exactly the
+       file names shown in the grey placeholder boxes. They appear automatically.
+     ========================================================== -->
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top">Khue<span>.</span></a>
+    <ul>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li><a href="#work">Work</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ✏️ HERO -->
+<header class="hero" id="top">
+  <svg class="leaf" style="left:-10px;top:40px;width:110px" viewBox="0 0 100 160" fill="none" stroke="#7fa197" stroke-width="3" stroke-linecap="round"><path d="M50 158C48 110 52 60 70 8"/><path d="M50 120c-14-6-24-18-28-34 14 4 24 14 28 34z"/><path d="M53 92c14-6 22-18 24-34-12 6-22 16-24 34z"/><path d="M57 60c-12-6-18-16-20-30 12 4 18 14 20 30z"/></svg>
+  <div class="wrap hero-grid">
+    <div class="hero-text">
+      <div class="badge"><span class="dot"></span>Looking for a 6-month internship from February 2027</div>
+      <h1>Hi, I'm <span>Khue</span>.</h1>
+      <p class="sub">Media &amp; Communication student at HAW Hamburg. I plan, design and edit social media content – from the first idea to the published post.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="#work">See my work ↓</a>
+        <a class="btn btn-soft" href="images/CV-Khue-Huynh.pdf" target="_blank">Download CV</a>
+        <a class="btn btn-soft" href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="portrait">
+      <div class="bubble media" data-file="khue-portrait.jpg"><img src="images/khue-portrait.jpg" alt="Portrait of Khue Huynh" onerror="this.parentNode.classList.add('missing')"></div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#f3f7f5" d="M0 50 C 240 0 420 90 720 46 S 1200 10 1440 50 V90 H0Z"/></svg>
+</header>
+
+<!-- ✏️ ABOUT -->
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <span class="eyebrow">About me</span>
+      <h2>Social media, storytelling – and a good plan.</h2>
+      <p>I study Media and Communication at HAW Hamburg and focus on social media and digital storytelling. At university, I have created Instagram content for a shared team account and turned data into a visual web story. Before that, I co-organised my school's graduation ball and promoted it on Facebook.</p>
+      <p>I'm creative, structured and like working in teams. I follow social media trends closely and I'm especially interested in short-form video and community building. For my mandatory internship (Pflichtpraktikum), I'm looking for a team where I can create content every day and learn how social media works in a company.</p>
+    </div>
+    <ul class="facts">
+      <li><span class="ic">📍</span><div><b>Based in</b>Hamburg, Germany</div></li>
+      <li><span class="ic">🎓</span><div><b>Studies</b>B.A. Medien und Kommunikation, HAW Hamburg (since 10/2025)</div></li>
+      <li><span class="ic">💬</span><div><b>Languages</b>Vietnamese (native) · German (C1) · English (C1)</div></li>
+      <li><span class="ic">📅</span><div><b>Available</b>From February 2027 · 6 months (min. 805 hours), full-time</div></li>
+    </ul>
+  </div>
+</section>
+
+<!-- ✏️ PROJECTS -->
+<section class="work" id="work">
+  <svg class="wave" style="top:-1px;transform:rotate(180deg)" viewBox="0 0 1440 90" preserveAspectRatio="none"><path fill="#f3f7f5" d="M0 50 C 240 0 420 90 720 46 S 1200 10 1440 50 V90 H0Z"/></svg>
+  <div class="wrap">
+    <span class="eyebrow">Selected work</span>
+    <h2>Projects</h2>
+    <p class="lead">Three projects, each as a short case study: goal, what I did, tools, result and what I learned.</p>
+
+    <!-- ===== PROJECT 1: INSTAGRAM ===== -->
+    <article class="case" id="instagram">
+      <div class="case-head">
+        <div>
+          <div class="case-num">01 · SOCIAL MEDIA</div>
+          <h3>Instagram content for @be.wege</h3>
+          <div class="meta">University project · HAW Hamburg · 10/2025 – 03/2026</div>
+        </div>
+        <div class="tags"><span class="tag">Instagram</span><span class="tag l">Reels</span><span class="tag s">Carousel</span></div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><h4>Goal</h4><p>Run a shared Instagram account as a team of 24 students, with a consistent look and tone across many different creators.</p></div>
+        <div class="step"><h4>Tools</h4><div class="tags"><span class="tag">Instagram</span><span class="tag">Canva</span><span class="tag">CapCut</span></div></div>
+        <div class="step wide"><h4>What I did</h4>
+          <ul>
+            <li>Planned, created and published 3 posts: 2 Reels and 1 carousel</li>
+            <li>Wrote the captions and designed the visuals in Canva; edited the videos in CapCut</li>
+            <li>Kept to the account's shared visual style and tone</li>
+            <li>Coordinated topics and posting dates with the team</li>
+          </ul>
+        </div>
+        <div class="step wide"><h4>Result</h4>
+          <div class="stats">
+            <div class="stat"><div class="n"><mark class="ph">[X]</mark></div><div class="t">views – Reel 1</div></div>
+            <div class="stat"><div class="n"><mark class="ph">[X]</mark></div><div class="t">views – Reel 2</div></div>
+            <div class="stat"><div class="n"><mark class="ph">[X]</mark></div><div class="t">accounts reached – carousel</div></div>
+            <div class="stat"><div class="n"><mark class="ph">[X → Y]</mark></div><div class="t">account followers during the project</div></div>
+          </div>
+        </div>
+        <div class="step wide"><h4>What I learned</h4><p><mark class="ph">[1–2 sentences in your own words – e.g. what made your Reels work, what you would do differently, what you learned about posting as a big team]</mark></p></div>
+      </div>
+
+      <div class="subhead">My Reels</div>
+      <div class="phones">
+        <figure class="phone"><div class="media" data-file="reel-01.mp4"><video src="images/reel-01.mp4" controls playsinline preload="metadata" onerror="this.parentNode.classList.add('missing')"></video></div><figcaption><mark class="ph">[Reel 1 – topic]</mark></figcaption></figure>
+        <figure class="phone"><div class="media" data-file="reel-02.mp4"><video src="images/reel-02.mp4" controls playsinline preload="metadata" onerror="this.parentNode.classList.add('missing')"></video></div><figcaption><mark class="ph">[Reel 2 – topic]</mark></figcaption></figure>
+      </div>
+
+      <div class="subhead">My carousel post – swipe →</div>
+      <div class="scroller">
+        <figure><div class="media" data-file="carousel-01.jpg"><img src="images/carousel-01.jpg" alt="Carousel slide 1" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div></figure>
+        <figure><div class="media" data-file="carousel-02.jpg"><img src="images/carousel-02.jpg" alt="Carousel slide 2" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div></figure>
+        <figure><div class="media" data-file="carousel-03.jpg"><img src="images/carousel-03.jpg" alt="Carousel slide 3" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div></figure>
+        <figure><div class="media" data-file="carousel-04.jpg"><img src="images/carousel-04.jpg" alt="Carousel slide 4" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div></figure>
+      </div>
+
+      <div class="subhead">Before → after</div>
+      <div class="pair">
+        <figure><div class="media" data-file="before.jpg"><span class="label">Before</span><img src="images/before.jpg" alt="First draft" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><mark class="ph">[e.g. first draft in Canva]</mark></figcaption></figure>
+        <figure><div class="media" data-file="after.jpg"><span class="label">After</span><img src="images/after.jpg" alt="Final version" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption><mark class="ph">[e.g. final published version]</mark></figcaption></figure>
+      </div>
+
+      <div class="case-links">
+        <a class="btn btn-soft" href="https://www.instagram.com/be.wege/" target="_blank" rel="noopener">View @be.wege on Instagram ↗</a>
+      </div>
+    </article>
+
+    <!-- ===== PROJECT 2: GRADUATION BALL ===== -->
+    <article class="case" id="ball">
+      <div class="case-head">
+        <div>
+          <div class="case-num">02 · EVENT COMMUNICATION</div>
+          <h3>Graduation ball: 150 tickets in 4 weeks</h3>
+          <div class="meta">Co-founder &amp; organiser · Hoa Vang High School, Da Nang, Vietnam · 09/2022 – 06/2023</div>
+        </div>
+        <div class="tags"><span class="tag b">Facebook</span><span class="tag s">Event</span></div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><h4>Goal</h4><p>Get our classmates excited about the graduation ball and sell the tickets.</p></div>
+        <div class="step"><h4>Tools</h4><div class="tags"><span class="tag">Facebook page</span><span class="tag">Posts</span><span class="tag">Stories</span></div></div>
+        <div class="step wide"><h4>What I did</h4>
+          <ul>
+            <li>Planned and ran the event's communication on Facebook: announcements, countdown posts and Stories</li>
+            <li>Aimed the content at my classmates to drive ticket demand</li>
+            <li>Coordinated the venue, DJ, photographers and sponsors</li>
+            <li>Shared responsibility for the budget in a team of 20 people</li>
+          </ul>
+        </div>
+        <div class="step wide"><h4>Result</h4>
+          <div class="stats">
+            <div class="stat"><div class="n">150</div><div class="t">tickets sold</div></div>
+            <div class="stat"><div class="n">4</div><div class="t">weeks of ticket sales</div></div>
+            <div class="stat"><div class="n">20</div><div class="t">people in the organising team</div></div>
+          </div>
+        </div>
+        <div class="step wide"><h4>What I learned</h4><p><mark class="ph">[1–2 sentences – e.g. how a countdown builds excitement, or what you learned about organising with 20 people]</mark></p></div>
+      </div>
+
+      <div class="subhead">Posts &amp; Stories</div>
+      <div class="scroller">
+        <figure><div class="media" data-file="ball-post-01.jpg"><img src="images/ball-post-01.jpg" alt="Facebook announcement post" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Announcement</figcaption></figure>
+        <figure><div class="media" data-file="ball-post-02.jpg"><img src="images/ball-post-02.jpg" alt="Countdown post" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Countdown post</figcaption></figure>
+        <figure><div class="media" data-file="ball-story-01.jpg"><img src="images/ball-story-01.jpg" alt="Facebook Story" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div><figcaption>Story</figcaption></figure>
+      </div>
+
+      <div class="subhead">The event</div>
+      <div class="grid3">
+        <div class="media" data-file="ball-photo-01.jpg"><img src="images/ball-photo-01.jpg" alt="Graduation ball photo" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+        <div class="media" data-file="ball-photo-02.jpg"><img src="images/ball-photo-02.jpg" alt="Graduation ball photo" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+        <div class="media" data-file="ball-photo-03.jpg"><img src="images/ball-photo-03.jpg" alt="Graduation ball photo" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+      </div>
+
+      <div class="case-links">
+        <a class="btn btn-soft" href="https://www.facebook.com/share/1LzTQd89t2/" target="_blank" rel="noopener">View the Facebook page ↗</a>
+      </div>
+    </article>
+
+    <!-- ===== PROJECT 3: DATA STORYTELLING ===== -->
+    <article class="case" id="data">
+      <div class="case-head">
+        <div>
+          <div class="case-num">03 · DATA STORYTELLING</div>
+          <h3>Where to grow old in Hamburg</h3>
+          <div class="meta">University project · HAW Hamburg · 04/2026 – 09/2026</div>
+        </div>
+        <div class="tags"><span class="tag l">Data</span><span class="tag">Web</span><span class="tag s">AI tools</span></div>
+      </div>
+
+      <div class="steps">
+        <div class="step"><h4>Goal</h4><p>Find the ideal district to live in Hamburg when growing old, and tell the answer as a visual, easy-to-understand story.</p></div>
+        <div class="step"><h4>Tools</h4><div class="tags"><span class="tag">Claude (AI)</span><span class="tag">HTML</span><span class="tag"><mark class="ph">[e.g. Excel?]</mark></span></div></div>
+        <div class="step wide"><h4>What I did</h4>
+          <ul>
+            <li>Researched and prepared the data <mark class="ph">[source, e.g. Statistikamt Nord]</mark></li>
+            <li>Wrote the texts that guide readers through the story</li>
+            <li>Planned and built the website with AI (Claude) in a team of <mark class="ph">[X]</mark>: one HTML page with charts and interactive elements</li>
+          </ul>
+        </div>
+        <div class="step wide"><h4>Result</h4><p>A finished interactive website that explains complex data in a few clicks. I'm not a programmer – this project showed me how to use AI tools well: give clear instructions, check the results and improve them step by step.</p></div>
+        <div class="step wide"><h4>What I learned</h4><p><mark class="ph">[1–2 sentences – e.g. how to turn numbers into a story people want to read]</mark></p></div>
+      </div>
+
+      <div class="subhead">Screenshots</div>
+      <div class="grid3 wide-shot">
+        <div class="media" data-file="data-01.jpg"><img src="images/data-01.jpg" alt="Website start page" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+        <div class="media" data-file="data-02.jpg"><img src="images/data-02.jpg" alt="Chart from the website" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+        <div class="media" data-file="data-03.jpg"><img src="images/data-03.jpg" alt="Interactive element" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+      </div>
+
+      <div class="case-links">
+        <a class="btn btn-main" href="data-story.html" target="_blank">Open the website ↗</a>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ✏️ SKILLS -->
+<section id="skills">
+  <div class="wrap">
+    <span class="eyebrow">Skills &amp; tools</span>
+    <h2>What I work with</h2>
+    <div class="skill-grid">
+      <div class="skill"><h3><span class="ic">📱</span>Social media</h3><div class="tags"><span class="tag">Instagram feed</span><span class="tag">Stories</span><span class="tag">Reels</span><span class="tag">Facebook</span><span class="tag">Content planning</span><span class="tag">Caption writing</span></div></div>
+      <div class="skill"><h3><span class="ic">🎬</span>Design &amp; video</h3><div class="tags"><span class="tag l">Canva</span><span class="tag l">CapCut</span><span class="tag l">DaVinci Resolve</span></div></div>
+      <div class="skill"><h3><span class="ic">💻</span>Web &amp; AI</h3><div class="tags"><span class="tag b">Basic HTML</span><span class="tag b">AI-assisted web building</span><span class="tag b">Claude</span></div></div>
+      <div class="skill"><h3><span class="ic">📊</span>Office &amp; marketing</h3><div class="tags"><span class="tag s">Excel</span><span class="tag s">Word</span><span class="tag s">PowerPoint</span><span class="tag s">Marketing funnel</span><span class="tag s">Target groups</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ CERTIFICATES -->
+<section class="learn" id="learning">
+  <div class="wrap">
+    <span class="eyebrow">Learning</span>
+    <h2>Online courses</h2>
+    <div class="cert-grid">
+      <div class="cert">
+        <small>Coursera · University of Pennsylvania (Wharton Online) · <mark class="ph">[month/year]</mark></small>
+        <h3>Introduction to Marketing</h3>
+        <p>Brand positioning, target segmentation, customer-centric marketing and communication planning.</p>
+        <a href="#" target="_blank" rel="noopener"><mark class="ph">[paste certificate link]</mark> View certificate ↗</a>
+      </div>
+      <div class="cert">
+        <small>Coursera · Google · <mark class="ph">[month/year]</mark></small>
+        <h3>Foundations of Digital Marketing and E-commerce</h3>
+        <p>Course 1 of the Google Digital Marketing &amp; E-commerce Professional Certificate: marketing funnel, customer journey, social media and email marketing, SEO/SEM and performance metrics.</p>
+        <a href="#" target="_blank" rel="noopener"><mark class="ph">[paste certificate link]</mark> View certificate ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ✏️ CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="card">
+      <span class="eyebrow">Contact</span>
+      <h2>Let's create something together.</h2>
+      <p class="lead" style="margin:0 auto">I'm looking for a 6-month mandatory internship in social media from February 2027. I'd love to hear from you.</p>
+      <div class="btns">
+        <a class="btn btn-main" href="mailto:hthuongkhue200516@gmail.com">✉️ Email me</a>
+        <a class="btn btn-soft" href="https://www.linkedin.com/in/thi-huong-khue-huynh" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <a class="btn btn-soft" href="images/CV-Khue-Huynh.pdf" target="_blank">Download CV</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  © 2026 Thi Huong Khue Huynh · Hamburg<br>
+  This site uses no cookies and no tracking.
+</footer>
+
+</body>
+</html>
